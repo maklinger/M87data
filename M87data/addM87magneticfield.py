@@ -24,7 +24,7 @@ DEFAULT_MAG_COLS = ['#CC6677', '#332288', '#DDCC77', '#117733', '#88CCEE', '#882
        '#997700', '#EE99AA', '#000000', '#555555']
 
 
-def add_mag_field(ax, cols=DEFAULT_MAG_COLS, legalpha=0):
+def add_mag_field(ax, cols=DEFAULT_MAG_COLS, legalpha=0, add_legend=True):
     ax.errorbar([7.5], [np.sqrt(50*124)], xerr=[[7.5 - 4.07], [13.6-7.5]], yerr=[[124-np.sqrt(50*124)], [np.sqrt(50*124) - 50]], 
                 marker="", capsize=3, ls="", color=cols[0],
                 label="230 GHz core (K15)")
@@ -72,7 +72,8 @@ def add_mag_field(ax, cols=DEFAULT_MAG_COLS, legalpha=0):
     ax.set_ylabel(ylabel = r"magnetic field $B$ [$G$]")
     ax.set_ylim(1e-4, 1e4)
     ax.set_xlim(0.3, 1e8)
-    ax.legend(ncol=1, loc="upper right", framealpha=legalpha, labelspacing=0.2, handletextpad=-0.3)
+    if add_legend:
+           ax.legend(ncol=1, loc="upper right", framealpha=legalpha, labelspacing=0.2, handletextpad=-0.3)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_aspect("equal")

@@ -132,7 +132,7 @@ def get_collimation_data(D_Mpc=16.7, MBH_MSUN=6.6e9, theta_view_deg=17):
 
 def add_collimation(ax, D_Mpc=16.7, MBH_MSUN=6.6e9, theta_view_deg=17, 
                     cmap=plt.get_cmap("viridis"), cmap_core=plt.get_cmap("magma"),
-                    plot_BH=True, legalpha=0):
+                    plot_BH=True, legalpha=0, add_legend1=True, add_legend2=True):
     
     distance = D_Mpc* 1e6 * pc
     MBH = MBH_MSUN * msun
@@ -207,11 +207,12 @@ def add_collimation(ax, D_Mpc=16.7, MBH_MSUN=6.6e9, theta_view_deg=17,
                     ls="", marker=".", alpha=0.5, color=cols[i+len(r_files)],
                     label=label)
         handles_group2.append(h)
-        
-    leg1 = ax.legend(handles=handles_group1, title="Core size", loc="upper left", 
-                     framealpha=legalpha, labelspacing=0.1, handletextpad=-0.5)
-    ax.add_artist(leg1)
-    leg2 = ax.legend(handles=handles_group2, loc="lower right", ncol=1, 
+    if add_legend1:
+        leg1 = ax.legend(handles=handles_group1, title="Core size", loc="upper left", 
+                        framealpha=legalpha, labelspacing=0.1, handletextpad=-0.5)
+        ax.add_artist(leg1)
+    if add_legend2:
+        leg2 = ax.legend(handles=handles_group2, loc="lower right", ncol=1, 
                      framealpha=legalpha, labelspacing=0.1, handletextpad=-0.5)
         
     ax.set_xscale("log")

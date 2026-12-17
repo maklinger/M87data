@@ -100,7 +100,8 @@ DEFAULT_JET_SPEED_COLS = ['#CC6677', '#332288', '#DDCC77', '#117733', '#88CCEE',
        '#997700', '#EE99AA', '#000000', '#555555']
 
 def add_jet_speed(ax, D_Mpc=16.7, MBH_MSUN=6.6e9, theta_view_deg=17, 
-                    cols=DEFAULT_JET_SPEED_COLS, legalpha=0, number_leg_1=7):
+                    cols=DEFAULT_JET_SPEED_COLS, legalpha=0, number_leg_1=7, 
+                    add_legend1=True, add_legend2=True):
     
     distance = D_Mpc* 1e6 * pc
     MBH = MBH_MSUN * msun
@@ -196,12 +197,13 @@ def add_jet_speed(ax, D_Mpc=16.7, MBH_MSUN=6.6e9, theta_view_deg=17,
             handles_group1.append(h)
         else:
             handles_group2.append(h)
-
-    leg1 = ax.legend(handles=handles_group1, loc="upper left", 
-                     framealpha=legalpha, labelspacing=0.1, handletextpad=-0.5)
-    ax.add_artist(leg1)
-    leg2 = ax.legend(handles=handles_group2, loc="lower left", ncol=1, 
-                     framealpha=legalpha, labelspacing=0.1, handletextpad=-0.5)
+    if add_legend1:
+        leg1 = ax.legend(handles=handles_group1, loc="upper left", 
+                        framealpha=legalpha, labelspacing=0.1, handletextpad=-0.5)
+        ax.add_artist(leg1)
+    if add_legend2:
+        leg2 = ax.legend(handles=handles_group2, loc="lower left", ncol=1, 
+                        framealpha=legalpha, labelspacing=0.1, handletextpad=-0.5)
         
     # ax.legend(loc="center left", ncol=1, framealpha=legalpha, labelspacing=0.1, handletextpad=-0.5)
     ax.set_xscale("log")
