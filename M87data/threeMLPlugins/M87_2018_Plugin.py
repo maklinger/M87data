@@ -6,7 +6,7 @@ class M87_2018_Plugin(M87_SED_Plugin):
 
     WAVEBANDS = {
         "radio":   {"min": 0,  "max": 13},
-        "radio_VERA_EAVN_KAVA":   {"min": 0,  "max": 3},
+        "radio_VERA_EAVN_KAVA":   {"min": 0,  "max": 2},
         "radio_VLBA2.4":   {"min": 3,  "max": 3},
         "radio_VLBA4.3":   {"min": 4,  "max": 4},
         "radio_VLBI":   {"min": 5,  "max": 5},
