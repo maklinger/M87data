@@ -1,4 +1,4 @@
-__version__ = "1.1.12"
+__version__ = "1.1.13"
 from .addM87collimation import *
 from .addM87speed import *
 from .addM87magneticfield import *
